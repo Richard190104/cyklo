@@ -182,7 +182,7 @@ function gcBreakdown() {
     stageOrder(st).forEach(o => {
       const idx = o.pos - 1;
       const pts = STAGE_POINTS[idx] !== undefined ? STAGE_POINTS[idx] : REST_POINTS;
-      m[o.rider].push({ label: `Etapa ${st.n} · ${o.pos}. miesto v cieli${o.random ? ' (doplnené)' : ''}`, pts });
+      m[o.rider].push({ label: `Etapa ${st.n} · ${o.pos}. miesto v cieli`, pts });
     });
   });
   return m;
@@ -420,12 +420,11 @@ function renderStage(n) {
           <h3 class="panel-title">🏁 Poradie v cieli</h3>
           <ol class="result-list">
             ${fullOrder.map(o => `
-              <li${o.random ? ' class="rnd"' : ''}>
+              <li>
                 <span class="pos">${o.pos}.</span>
-                <span class="ri">${riderLine(o.r)}${o.random ? '<span class="rnd-tag">doplnené</span>' : ''}</span>
+                <span class="ri">${riderLine(o.rider)}</span>
               </li>`).join('')}
           </ol>
-          ${hasRandom ? `<p class="note">Jazdci označení <b>doplnené</b> neboli v zázname – poradie za menovanými im bolo pridelené automaticky a získali body podľa umiestnenia.</p>` : ''}
         </div>
 
         <div class="panel">
@@ -539,7 +538,6 @@ function renderRules() {
       ${renderRulesPanel()}
       <div class="rules-note">
         <p><b>Prečo kto má koľko bodov?</b> V sekcii <a class="inline-link" data-goto="board" href="#board">Poradie</a> klikni na ktoréhokoľvek jazdca — rozbalí sa presný rozpis, za čo body získal (etapa po etape).</p>
-        <p>Jazdci označení <b>„doplnené"</b> neboli menovite v zázname etapy — automaticky dostali miesto za menovanými a body podľa umiestnenia.</p>
       </div>
     </div>`;
 }
